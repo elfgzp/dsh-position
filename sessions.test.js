@@ -118,7 +118,7 @@ function rosterFixture(t,ready=1) {
   const {root}=fixtureData
   const dir=join(root,'state','company-roles')
   const device={deviceId:'desk',release:'2'.repeat(64),canCreate:true}
-  const sessionId='session-12ad7511-f056-4c16-a873-110b9592b169'
+  const sessionId='session-00000000-0000-4000-8000-000000000001'
   const roster={schema:1,deviceId:device.deviceId,release:device.release,
     bindings:[{project:'P',role:'Dev',workspaceId:'W',allowCreate:true}]}
   const write=(name,value)=>writeFileSync(join(dir,name),typeof value==='string'?value:JSON.stringify(value),{mode:0o600})
