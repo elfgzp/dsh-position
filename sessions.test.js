@@ -385,3 +385,26 @@ test('the offline directory accepts the same 1024 notes as the sync channel',asy
   assert.equal(JSON.parse(response.body).cached?.length,1024)
   assert.ok(!response.body.includes('private text'))
 })
+
+test('explicit history alone does not signal a connected dynamic task source',async t=>{
+  const {root,save}=fixture(t)
+  const history={...task,status:'done'}
+  const first={...entry,tasks:[history]}
+  const second={id:'Q',label:'QA',primary:{...local,sessionId:'qa'},tasks:[]}
+  const configured={schema:1,positions:[first,second],tasksLinked:false}
+  save(configured)
+  const read=()=>readSessions(root)
+  const fetch=async navigation=>{
+    const provider={version:1,navigation}
+    return JSON.parse((await get(sessionRoute(null,read,()=>provider))).body)
+  }
+  assert.deepEqual(await fetch(view=>view),configured)
+  assert.deepEqual(await fetch(async view=>view),configured)
+  const extra={id:'new',primary:{...local,sessionId:'child'}}
+  const linked=await fetch(async view=>{
+    view.positions[1].tasks.push(extra)
+    return view
+  })
+  assert.deepEqual(linked,{schema:1,positions:[first,{...second,tasks:[extra]}]})
+  assert.deepEqual(await fetch(view=>view),configured)
+})

@@ -231,12 +231,15 @@ async function withTasks(readView,provider) {
   try {
     const next = navigation(result)
     check(next.positions.length === view.positions.length)
+    let addedTasks = false
     for (const [i,prior] of view.positions.entries()) {
       const seat = next.positions[i]
       check(seat.id === prior.id && seat.label === prior.label && same(seat.primary,prior.primary))
       check(prior.tasks.every(task=>seat.tasks.some(row=>same(task,row))))
+      // Validated supplements are append-only. Existing history is not a live link.
+      if (seat.tasks.length > prior.tasks.length) addedTasks = true
     }
-    if (view.tasksLinked === false && !next.positions.some(seat=>seat.tasks.length)) return view
+    if (view.tasksLinked === false && !addedTasks) return view
     return next
   } catch { return view }
 }
