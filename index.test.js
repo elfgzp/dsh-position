@@ -20,3 +20,13 @@ test('execution assignment is independent of a review nomination',()=>{
   assert.equal(api.assignment({project:'P',reviewRole:'Lead'}),null)
   assert.deepEqual(api.assignment({project:'P',role:'Dev',owner:'A',reviewRole:'Lead'}),['P','Dev','A'])
 })
+
+test('role directory is separate from session nominations', async()=>{
+  const row={role:'Engineer',scope:'Build',host:'Local',kind:'local'}
+  const {directory}=await import('./index.js')
+  const data={schema:1,positions:[row]}
+  assert.deepEqual(directory(data),[row])
+  assert.throws(()=>directory({...data,positions:[row,row]}))
+  assert.throws(()=>directory({...data,positions:[{...row,scope:''}]}))
+  assert.equal(await positions().resolve('P','Engineer'),null)
+})
