@@ -7,7 +7,7 @@
   "engines": {"node":"^22.19.0 || >=24"},
   "exports": {".":"./index.js","./package.json":"./package.json"},
   "main":"./index.js",
-  "files":["index.js","cordis.patch.yml"],
+  "files":["index.js","sessions.js","files.js","memory.js","cordis.patch.yml"],
   "scripts":{"test":"node --test"},
   "dsh":{"bundle":{"patch":"./cordis.patch.yml"}}
 }

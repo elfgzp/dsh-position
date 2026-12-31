@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
+import {registerSessions} from './sessions.js'
 
 export function directory(data) {
   if (data?.schema !== 1 || !Array.isArray(data.positions)) throw Error('Invalid directory')
@@ -51,6 +52,7 @@ export function positions(roles, read = () => roles) {
 }
 
 export function apply(ctx) {
+  registerSessions(ctx)
   const count = readDirectory().length
   console.info(`[dsh-position] loaded ${count} positions`)
   let current
